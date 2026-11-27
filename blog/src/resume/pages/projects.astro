@@ -1,0 +1,11 @@
+---
+import IdeLayout from '../layouts/IdeLayout.astro';
+import { H1, H2, InfoTable, ProjectView } from '../../features/resume/doc/Doc';
+import { activities, sideProjects } from '../../features/resume/data';
+---
+<IdeLayout title="개인 프로젝트" activeHref="/projects" breadcrumb={['Resume', 'Projects.md']}>
+  <H1>개인 프로젝트</H1>
+  {sideProjects.map((project) => <ProjectView project={project} />)}
+  <H2 id="activities">대외활동 · 교육</H2>
+  <InfoTable rows={activities} />
+</IdeLayout>

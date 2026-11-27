@@ -1,0 +1,10 @@
+---
+import IdeLayout from '../layouts/IdeLayout.astro';
+import { H1, JobView, Lead } from '../../features/resume/doc/Doc';
+import { jobs } from '../../features/resume/data';
+---
+<IdeLayout title="경력" activeHref="/experience" breadcrumb={['Resume', 'Experience.md']}>
+  <H1>경력</H1>
+  <Lead>프로젝트마다 쓴 기술과 협업 상대를 먼저 적고, 한 일과 그 결과를 이어서 적었습니다.</Lead>
+  {jobs.map((job) => <JobView job={job} />)}
+</IdeLayout>

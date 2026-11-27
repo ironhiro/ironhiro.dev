@@ -1,0 +1,18 @@
+---
+import IdeLayout from '../../layouts/IdeLayout.astro';
+import { H1, Lead } from '../../../features/resume/doc/Doc';
+import { noteHref, notes } from '../../../features/resume/data';
+import { noteBodies } from '../../../features/resume/notes';
+
+export function getStaticPaths() {
+  return notes.map((note) => ({ params: { slug: note.slug }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const Body = noteBodies[note.slug];
+---
+<IdeLayout title={note.title} description={note.summary} activeHref={noteHref(note.slug)} breadcrumb={['Notes', note.file]}>
+  <H1>{note.title}</H1>
+  <Lead>{note.summary}</Lead>
+  <Body />
+</IdeLayout>

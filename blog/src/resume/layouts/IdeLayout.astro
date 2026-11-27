@@ -1,0 +1,55 @@
+---
+import '../../styles/base.css';
+import { IdeShell } from '../../features/resume/ide/IdeShell';
+import { ThemeToggle } from '../../components/ThemeToggle';
+import { explorer, links, meta, tabs } from '../../features/resume/data';
+
+interface Props {
+  /** Document title shown in the browser tab; the site name is appended. */
+  title?: string;
+  description?: string;
+  activeHref: string;
+  breadcrumb: string[];
+}
+
+const { title, description = meta.description, activeHref, breadcrumb } = Astro.props;
+const pageTitle = title ? `${title} · ${meta.title}` : meta.title;
+const canonical = new URL(activeHref, Astro.site);
+const status = ['C# · .NET · WPF', '경력 5년 6개월', 'UTF-8', 'ironhiro.dev'];
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0c0d" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="profile" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <script is:inline>
+      // saved theme before first paint; storage can be unavailable (private mode)
+      try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+    </script>
+  </head>
+  <body>
+    <IdeShell
+      title="ironhiro.sln"
+      solution="ironhiro"
+      explorer={explorer}
+      links={links}
+      tabs={tabs}
+      activeHref={activeHref}
+      breadcrumb={breadcrumb}
+      status={status}
+    >
+      <ThemeToggle client:load slot="actions" />
+      <slot />
+    </IdeShell>
+  </body>
+</html>

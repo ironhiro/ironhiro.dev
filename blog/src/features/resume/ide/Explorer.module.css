@@ -1,0 +1,45 @@
+.explorer { font-size: 13.5px; padding: 10px 0 24px; }
+.header {
+  margin: 0; padding: 2px 14px 8px; font-size: 11px; letter-spacing: .08em; color: var(--faint);
+}
+.solution { margin: 0 0 4px; padding: 2px 14px; color: var(--strong); font-weight: 600; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list .list { padding-left: 14px; }
+.folderName {
+  display: flex; align-items: center; gap: 6px; padding: 3px 14px; color: var(--strong);
+}
+.file {
+  display: flex; align-items: center; gap: 8px; padding: 3px 14px 3px 24px;
+  color: var(--text); border-left: 2px solid transparent; white-space: nowrap;
+}
+.file:hover { background: var(--surface-2); color: var(--strong); }
+.active { background: var(--surface-2); color: var(--strong); border-left-color: var(--mint); }
+.glyph {
+  font-family: var(--mono); font-size: 10.5px; color: var(--faint); min-width: 18px; text-align: center;
+}
+.md { color: var(--mint); }
+.file { transition: background-color .15s, color .15s, border-color .15s; }
+
+.links { margin-top: 14px; padding: 10px 14px 0; border-top: 1px solid var(--line); }
+.linksTitle { margin: 0 0 8px; font-size: 11px; letter-spacing: .08em; color: var(--faint); }
+.iconList { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.iconLink {
+  display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  border: 1px solid var(--line); border-radius: 8px; color: var(--faint);
+  transition: color .15s, border-color .15s, transform .15s;
+}
+.iconLink:hover { color: var(--mint); border-color: var(--mint-line); transform: translateY(-2px); }
+.icon { width: 17px; height: 17px; }
+
+@media (max-width: 860px) {
+  .explorer { padding: 8px 0 10px; }
+  .header, .solution { display: none; }
+  .list { display: flex; flex-wrap: wrap; gap: 2px 0; }
+  .list .list { padding-left: 0; }
+  .folder { display: contents; }
+  .folderName { display: none; }
+  .file { padding: 4px 10px; border-left: 0; border-bottom: 2px solid transparent; }
+  .active { border-bottom-color: var(--mint); }
+  .links { margin: 4px 0 0; padding: 6px 10px 0; display: flex; align-items: center; gap: 10px; }
+  .linksTitle { margin: 0; }
+}

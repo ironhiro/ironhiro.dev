@@ -50,9 +50,6 @@ strong { color: var(--strong); font-weight: 600; }
 }
 .site-main { padding-top: 64px; padding-bottom: 120px; min-height: calc(100vh - 160px); }
 
-/* scroll reveal: only hidden once RevealOnScroll has hydrated, so content never stays invisible without JS */
-.reveal-ready [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease, border-color .2s; }
-.reveal-ready [data-reveal].in { opacity: 1; transform: none; }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
@@ -61,5 +58,4 @@ strong { color: var(--strong); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  .reveal-ready [data-reveal] { opacity: 1; transform: none; }
 }

@@ -30,15 +30,16 @@ There is no linter or formatter yet.
 | `astro.resume.config.mjs` / `deploy/resume/wrangler.jsonc` | Resume build and deploy (srcDir `src/resume`, publicDir `public/resume`) |
 | `src/components/` | UI shared by both sites: TopBar, ThemeToggle, Chips, Kicker, SiteFooter, Icons |
 | `src/features/blog/` | Blog-only components and `consts.ts` |
-| `src/features/resume/` | Resume-only components and `data.tsx` (all resume content) |
-| `src/hooks/` | Shared hooks (scroll, theme, active heading/section, reveal) |
+| `src/features/resume/` | Resume-only code: `ide/` (IDE-style shell, explorer), `doc/` (markdown-preview document components), `notes/` (note bodies by slug), `diagrams/` (inline SVG), `data.tsx` (all resume content) |
+| `src/hooks/` | Shared hooks (scroll, theme, active heading, reading progress) |
 | `src/types/` | Shared types: `post.ts`, `resume.ts` |
 | `src/utils/` | Pure functions: `cx`, `date`, `wrap` |
 | `src/styles/` | `base.css` (tokens and shared rules), `prose.css` (blog post body and code blocks) |
 | `src/blog/` | Blog Astro source: `pages/`, `layouts/`, `lib/posts.ts`, `content/`, `content.config.ts` |
-| `src/resume/` | Resume Astro source: `pages/index.astro` |
+| `src/resume/` | Resume Astro source: `layouts/IdeLayout.astro`, `pages/` (index, experience, projects, `notes/[slug]`) |
 | `src/test/` | `setup.ts` and `helpers.ts` |
 
+- Do not put `<style>` blocks in `.astro` files: on Windows the build fails when the drive path casing differs (`D:/Code` vs `D:/code`). Use CSS Modules in React components.
 - `.astro` files handle routing, data loading (`astro:content`) and the HTML shell only. UI goes in React components.
 - Code that only one site uses belongs in `src/features/<site>/`. Move it to `src/components/` only when both sites use it.
 

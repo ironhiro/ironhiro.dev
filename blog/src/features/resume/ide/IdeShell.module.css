@@ -1,0 +1,80 @@
+.app { min-height: 100vh; padding-bottom: 26px; }
+
+.skip {
+  position: absolute; left: 8px; top: -40px; z-index: 30; padding: 6px 10px;
+  background: var(--surface-2); color: var(--strong); border: 1px solid var(--line);
+}
+.skip:focus { top: 6px; }
+
+.titlebar {
+  position: sticky; top: 0; z-index: 20; height: 40px;
+  display: flex; align-items: center; gap: 14px; padding: 0 12px 0 14px;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.title { font-size: 13px; color: var(--faint); font-family: var(--mono); }
+.title:hover { color: var(--strong); }
+.actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+
+.body { display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+
+.side {
+  position: sticky; top: 40px; align-self: start;
+  height: calc(100vh - 40px - 26px); overflow-y: auto;
+  background: var(--surface); border-right: 1px solid var(--line);
+}
+
+.editor { min-width: 0; }
+.tabs {
+  position: sticky; top: 40px; z-index: 10;
+  display: flex; overflow-x: auto; scrollbar-width: thin;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.tab {
+  flex: none; padding: 9px 16px; font-size: 13px; font-family: var(--mono);
+  color: var(--faint); border-right: 1px solid var(--line); border-top: 2px solid transparent;
+}
+.tab:hover { color: var(--strong); background: var(--surface-2); }
+.tabActive { color: var(--strong); background: var(--bg); border-top-color: var(--mint); }
+
+.breadcrumb {
+  margin: 0; padding: 8px 32px; font-size: 12px; font-family: var(--mono); color: var(--faint);
+  border-bottom: 1px solid var(--line);
+}
+.breadcrumb span + span::before { content: '›'; margin: 0 8px; }
+
+.doc { padding: 36px 32px 96px; max-width: 880px; view-transition-name: doc; }
+.tab { transition: color .15s, background-color .15s, border-color .15s; }
+
+/* Page changes: the IDE chrome stays put and only the document slides in (cross-document view transitions). */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(doc) { animation: docOut .12s ease-in both; }
+::view-transition-new(doc) { animation: docIn .24s ease-out both; }
+@keyframes docOut { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes docIn { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(doc), ::view-transition-new(doc) { animation: none; }
+}
+
+.status {
+  position: fixed; inset: auto 0 0; z-index: 20; height: 26px;
+  display: flex; align-items: center; gap: 18px; padding: 0 14px; overflow: hidden;
+  font-size: 12px; font-family: var(--mono); color: var(--text); white-space: nowrap;
+  background: var(--surface); border-top: 1px solid var(--line);
+}
+.status span:first-child::before {
+  content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px;
+  border-radius: 50%; background: var(--mint); vertical-align: 1px;
+}
+.status span:last-child { margin-left: auto; }
+
+@media (max-width: 860px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .tabs { display: none; }
+  .breadcrumb { padding: 8px 16px; }
+  .doc { padding: 26px 16px 72px; }
+  .status span:not(:first-child):not(:last-child) { display: none; }
+}

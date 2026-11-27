@@ -10,4 +10,6 @@ export default defineConfig({
   outDir: './dist/resume',
   cacheDir: './node_modules/.astro-resume',
   integrations: [react()],
+  // Emit experience.html instead of experience/index.html so /experience is served without a trailing-slash redirect.
+  build: { format: 'file' },
 });

@@ -1,0 +1,16 @@
+.code {
+  margin: 18px 0 0; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--code-bg); font-family: var(--mono); font-size: 13px; line-height: 1.65; color: var(--strong);
+}
+.code code { font-family: inherit; }
+.inline {
+  font-family: var(--mono); font-size: .88em; padding: 1px 5px; border-radius: 4px;
+  background: var(--surface-2); color: var(--strong);
+}
+.tableWrap { margin: 16px 0 6px; overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table caption { caption-side: bottom; padding-top: 6px; text-align: left; font-size: 13px; color: var(--faint); }
+.table th, .table td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table thead th { color: var(--faint); font-weight: 600; font-size: 13px; }
+.table tbody th { color: var(--strong); font-weight: 600; white-space: nowrap; }
+.table td { color: var(--text); }
